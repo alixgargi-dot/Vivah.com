@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>अष्टकूट मिलान</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">विवाह-पूर्व सौहार्द</p>
+          <h1>अष्टकूट मिलान</h1>
+          <p class="subtitle">दो नामों के आधार पर संस्कार-गुणों का सरल, साफ़ परिणाम देखें।</p>
+        </div>
+
+        <form id="milan-form" class="milan-form">
+          <div class="name-fields">
+            <label class="field-card" for="ladka-name">
+              <span>वर</span>
+              <input id="ladka-name" name="ladka_name" type="text" placeholder="जैसे: Krishna" required />
+            </label>
+            <div class="divider" aria-hidden="true"></div>
+            <label class="field-card" for="ladki-name">
+              <span>वधू</span>
+              <input id="ladki-name" name="ladki_name" type="text" placeholder="जैसे: Priya" required />
+            </label>
+          </div>
+          <button type="submit">मिलान देखें</button>
+        </form>
+      </section>
+
+      <section id="result-panel" class="result-panel hidden" aria-live="polite">
+        <div class="result-summary">
+          <div class="gauge" id="score-gauge">
+            <div class="gauge-inner">
+              <strong id="score-value">0</strong>
+              <span>/ 36</span>
+            </div>
+          </div>
+          <div class="summary-copy">
+            <h2 id="result-title">परिणाम</h2>
+            <p id="result-decision">कृपया नाम दर्ज करें।</p>
+            <p class="result-subtitle" id="result-names">वर · वधू</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>गुण</th>
+                <th>वर</th>
+                <th>वधू</th>
+                <th>अधिकतम</th>
+                <th>प्राप्त</th>
+              </tr>
+            </thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
